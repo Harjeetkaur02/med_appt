@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StayHealthy - Navbar</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="./Navbar.css">
+    </head>
+    <body>
+        <nav>
+            <div class="nav__logo">
+                <a href="../Landing_Page/LandingPage.html">
+                  StayHealthy <i class="fa fa-stethoscope"></i>
+                </a>
+            </div>
+            <div class="nav__icon" id="navToggle">
+                <i class="fa fa-bars"></i>
+            </div>
+            <ul class="nav__links" id="navLinks">
+                <li class="link"><a href="../Landing_Page/LandingPage.html">Home</a></li>
+                <li class="link"><a href="#">Appointments</a></li>
+                <li class="link"><a href="#">Health Blog</a></li>
+                <li class="link"><a href="#">Reviews</a></li>
+                <li class="link"><a href="../Sign_Up/Sign_Up.html" class="btn btn-outline">Sign Up</a></li>
+                <li class="link"><a href="../Login/Login.html" class="btn btn-filled">Login</a></li>
+            </ul>
+
+        </nav>
+
+        <script>
+            
+            const toggle = document.getElementById("navToggle");
+            const links = document.getElementById("navLinks");
+            const icon = toggle.querySelector("i");
+        
+            toggle.addEventListener("click", function () {
+              links.classList.toggle("active");
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            });
+        </script>
+    </body>
+
+</html>
