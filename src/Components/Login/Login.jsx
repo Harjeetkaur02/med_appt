@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 import "./Login.css";
 
 const Login = () => {
@@ -7,6 +8,14 @@ const Login = () => {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState({});
+    const [showerr, setShowerr] = useState(""); 
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        if (sessionStorage.getItem("auth-token")) {
+            navigate("/");
+        }
+    }, [navigate]);
 
     const validate = () => {
         const newErrors = {};
@@ -19,14 +28,38 @@ const Login = () => {
         return newErrors;
     };
 
-    const handleSubmit = (e) => {
+    const login = async (e) => {
         e.preventDefault();
+        setShowerr("");
+
         const newErrors = validate();
         setErrors(newErrors);
+        if (Object.keys(newErrors).length > 0) return; 
 
-        if (Object.keys(newErrors).length === 0) {
+        try {
+        
+            const res = await fetch(`${API_URL}/api/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
 
-            console.log("Login form is valid", { email });
+            const json = await res.json();
+
+            if (json.authtoken) {
+           
+                sessionStorage.setItem("auth-token", json.authtoken);
+                sessionStorage.setItem("email", email);
+
+                navigate("/"); 
+                window.location.reload(); 
+            } else if (json.errors) {
+                setShowerr(json.errors[0].msg);
+            } else {
+                setShowerr(json.error || "Login failed");
+            }
+        } catch (err) {
+            setShowerr("Could not reach the server. Is it running?");
         }
     };
 
@@ -35,6 +68,7 @@ const Login = () => {
         setPassword("");
         setShowPassword(false);
         setErrors({});
+        setShowerr("");
     };
 
     return (
@@ -43,8 +77,8 @@ const Login = () => {
                 <h1>Login</h1>
                 <p className="login-subtitle">Welcome back! Please login to your account</p>
 
-                <form onSubmit={handleSubmit} onReset={handleReset} noValidate>
-
+                <form onSubmit={login} onReset={handleReset} noValidate>
+                
                     <div className="login-group">
                         <label htmlFor="email">Email</label>
                         <input
@@ -78,6 +112,9 @@ const Login = () => {
                     </div>
 
                     <p className="login-forgot">Forgot Password?</p>
+
+                   
+                    {showerr && <p className="error-text server-error">{showerr}</p>}
 
                     <div className="login-buttons">
                         <button type="submit" className="login-btn login-btn-primary">Login</button>
