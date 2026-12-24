@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 import "./Sign_Up.css";
 
 const Sign_Up = () => {
-
     const [role, setRole] = useState("");
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
@@ -11,13 +11,13 @@ const Sign_Up = () => {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState({});
+    const [showerr, setShowerr] = useState("");
+    const navigate = useNavigate();
+
 
     const validate = () => {
         const newErrors = {};
-
-        if (!role) {
-            newErrors.role = "Please select a role";
-        }
+        if (!role) newErrors.role = "Please select a role";
         if (name.trim() === "") {
             newErrors.name = "Name cannot be blank";
         } else if (!/^[A-Za-z ]+$/.test(name.trim())) {
@@ -35,14 +35,41 @@ const Sign_Up = () => {
         return newErrors;
     };
 
-    const handleSubmit = (e) => {
+
+    const register = async (e) => {
         e.preventDefault();
+        setShowerr("");
+
         const newErrors = validate();
         setErrors(newErrors);
+        if (Object.keys(newErrors).length > 0) return;
 
-        if (Object.keys(newErrors).length === 0) {
+        try {
 
-            console.log("Sign up form is valid", { role, name, phone, email });
+            const response = await fetch(`${API_URL}/api/auth/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password, phone }),
+            });
+
+            const json = await response.json();
+
+            if (json.authtoken) {
+
+                sessionStorage.setItem("auth-token", json.authtoken);
+                sessionStorage.setItem("name", name);
+                sessionStorage.setItem("phone", phone);
+                sessionStorage.setItem("email", email);
+
+                navigate("/");
+                window.location.reload();
+            } else if (json.errors) {
+                setShowerr(json.errors[0].msg);
+            } else {
+                setShowerr(json.error || "Something went wrong");
+            }
+        } catch (err) {
+            setShowerr("Could not reach the server. Is it running?");
         }
     };
 
@@ -54,6 +81,7 @@ const Sign_Up = () => {
         setPassword("");
         setShowPassword(false);
         setErrors({});
+        setShowerr("");
     };
 
     return (
@@ -62,8 +90,7 @@ const Sign_Up = () => {
                 <h1>Sign Up</h1>
                 <p className="signup-subtitle">Create your StayHealthy account</p>
 
-                <form onSubmit={handleSubmit} onReset={handleReset} noValidate>
-
+                <form method="POST" onSubmit={register} onReset={handleReset} noValidate>
                     <div className="signup-group">
                         <label htmlFor="role">Role</label>
                         <select
@@ -75,7 +102,6 @@ const Sign_Up = () => {
                             <option value="" disabled>Select role</option>
                             <option value="doctor">Doctor</option>
                             <option value="patient">Patient</option>
-                        
                         </select>
                         {errors.role && <p className="error-text">{errors.role}</p>}
                     </div>
@@ -92,7 +118,6 @@ const Sign_Up = () => {
                         />
                         {errors.name && <p className="error-text">{errors.name}</p>}
                     </div>
-
 
                     <div className="signup-group">
                         <label htmlFor="phone">Phone</label>
@@ -139,6 +164,9 @@ const Sign_Up = () => {
                         </div>
                         {errors.password && <p className="error-text">{errors.password}</p>}
                     </div>
+
+
+                    {showerr && <div className="error-text server-error">{showerr}</div>}
 
                     <div className="signup-buttons">
                         <button type="submit" className="signup-btn signup-btn-primary">Submit</button>

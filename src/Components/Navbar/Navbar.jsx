@@ -1,12 +1,32 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [email, setEmail] = useState("");
+    const navigate = useNavigate();
 
-    const handleClick = () => {
-        setMenuOpen(!menuOpen);
+
+    useEffect(() => {
+        const storedEmail = sessionStorage.getItem("email");
+        if (storedEmail) {
+            setEmail(storedEmail);
+        }
+    }, []);
+
+
+    const userName = email.split("@")[0];
+
+    const handleLogout = () => {
+        sessionStorage.removeItem("auth-token");
+        sessionStorage.removeItem("name");
+        sessionStorage.removeItem("phone");
+        sessionStorage.removeItem("email");
+        setEmail("");
+        setMenuOpen(false);
+        navigate("/");
+        window.location.reload();
     };
 
     return (
@@ -17,7 +37,7 @@ const Navbar = () => {
                 </Link>
             </div>
 
-            <div className="nav__icon" onClick={handleClick}>
+            <div className="nav__icon" onClick={() => setMenuOpen(!menuOpen)}>
                 <i className={menuOpen ? "fa fa-times" : "fa fa-bars"}></i>
             </div>
 
@@ -26,8 +46,20 @@ const Navbar = () => {
                 <li className="link"><a href="#">Appointments</a></li>
                 <li className="link"><a href="#">Health Blog</a></li>
                 <li className="link"><a href="#">Reviews</a></li>
-                <li className="link"><Link to="/signup" className="btn btn-outline">Sign Up</Link></li>
-                <li className="link"><Link to="/login" className="btn btn-filled">Login</Link></li>
+
+                {email ? (
+                    <>
+                        <li className="link welcome-user">Welcome, {userName}</li>
+                        <li className="link">
+                            <button className="logout-btn" onClick={handleLogout}>Logout</button>
+                        </li>
+                    </>
+                ) : (
+                    <>
+                        <li className="link"><Link to="/signup" className="btn btn-outline">Sign Up</Link></li>
+                        <li className="link"><Link to="/login" className="btn btn-filled">Login</Link></li>
+                    </>
+                )}
             </ul>
         </nav>
     );
