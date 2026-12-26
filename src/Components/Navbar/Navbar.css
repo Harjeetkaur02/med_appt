@@ -19,7 +19,7 @@ nav {
     align-items: center;
     justify-content: space-between;
     background-color: #F8F5FF;
-    z-index: 1000;
+    z-index: 100;
 }
 
 .nav__logo a {
