@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const mongoURI =  "mongodb://root:MvG2WG4C2s5CPBWxaz04W3FB@172.21.81.237:27017";
+const mongoURI =  "mongodb://root:DtNHYcM9X13QxszloIXBOhO3@172.21.221.145:27017";
 
 const connectToMongo = async (retryCount) => {
     const MAX_RETRIES = 3;

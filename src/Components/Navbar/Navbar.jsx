@@ -43,7 +43,7 @@ const Navbar = () => {
 
             <ul className={menuOpen ? "nav__links active" : "nav__links"}>
                 <li className="link"><Link to="/">Home</Link></li>
-                <li className="link"><a href="#">Appointments</a></li>
+                <li className="link"><Link to="/booking-consultation">Appointments</Link></li>
                 <li className="link"><a href="#">Health Blog</a></li>
                 <li className="link"><a href="#">Reviews</a></li>
 
