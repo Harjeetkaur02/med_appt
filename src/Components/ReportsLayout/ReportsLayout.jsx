@@ -27,11 +27,26 @@ const ReportsLayout = () => {
               <td>{item.serialNumber}</td>
               <td>{item.doctorName}</td>
               <td>{item.doctorSpeciality}</td>
-              <td>
-                <button className="report-btn">View Report</button>
+               <td>
+                {/* View: report nayi tab mein khulti hai */}
+                <a
+                  className="report-btn"
+                  href="/patient_report.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Report
+                </a>
               </td>
               <td>
-                <button className="report-btn">Download Report</button>
+                {/* Download: download attribute se file save hoti hai */}
+                <a
+                  className="report-btn"
+                  href="/patient_report.pdf"
+                  download="patient_report.pdf"
+                >
+                  Download Report
+                </a>
               </td>
             </tr>
           ))}
