@@ -4,151 +4,144 @@ import { useNavigate } from "react-router-dom";
 import "./ProfileCard.css";
 
 const ProfileCard = () => {
-  const [userDetails, setUserDetails] = useState({});
-  const [updatedDetails, setUpdatedDetails] = useState({});
-  const [editMode, setEditMode] = useState(false);
+    const [userDetails, setUserDetails] = useState({});
+    const [updatedDetails, setUpdatedDetails] = useState({});
+    const [editMode, setEditMode] = useState(false);
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  // Page khulte hi: login nahi hai toh Login par bhejo, warna profile laao
-  useEffect(() => {
-    const authtoken = sessionStorage.getItem("auth-token");
-    if (!authtoken) {
-      navigate("/login");
-    } else {
-      fetchUserProfile();
-    }
-  }, [navigate]);
-
-  // Server se user ki profile laana
-  const fetchUserProfile = async () => {
-    try {
-      const authtoken = sessionStorage.getItem("auth-token");
-      const email = sessionStorage.getItem("email");
-
-      if (!authtoken) {
-        navigate("/login");
-      } else {
-        const response = await fetch(`${API_URL}/api/auth/user`, {
-          headers: {
-            Authorization: `Bearer ${authtoken}`,
-            Email: email,
-          },
-        });
-        if (response.ok) {
-          const user = await response.json();
-          setUserDetails(user);
-          setUpdatedDetails(user);
+    useEffect(() => {
+        const authtoken = sessionStorage.getItem("auth-token");
+        if (!authtoken) {
+            navigate("/login");
         } else {
-          throw new Error("Failed to fetch user profile");
+            fetchUserProfile();
         }
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
+    }, [navigate]);
 
-  // Edit button dabane par edit mode on
-  const handleEdit = () => {
-    setEditMode(true);
-  };
+    const fetchUserProfile = async () => {
+        try {
+            const authtoken = sessionStorage.getItem("auth-token");
+            const email = sessionStorage.getItem("email");
 
-  // Input badalne par nayi value save karo
-  const handleInputChange = (e) => {
-    setUpdatedDetails({
-      ...updatedDetails,
-      [e.target.name]: e.target.value,
-    });
-  };
+            if (!authtoken) {
+                navigate("/login");
+            } else {
+                const response = await fetch(`${API_URL}/api/auth/user`, {
+                    headers: {
+                        Authorization: `Bearer ${authtoken}`,
+                        Email: email,
+                    },
+                });
+                if (response.ok) {
+                    const user = await response.json();
+                    setUserDetails(user);
+                    setUpdatedDetails(user);
+                } else {
+                    throw new Error("Failed to fetch user profile");
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-  // Save dabane par server ko nayi details bhejo
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+    const handleEdit = () => {
+        setEditMode(true);
+    };
 
-    // Validation: naam khali nahi, phone exactly 10 digits
-    if (!updatedDetails.name || updatedDetails.name.trim() === "") {
-      alert("Name cannot be blank");
-      return;
-    }
-    if (!/^[0-9]{10}$/.test(updatedDetails.phone || "")) {
-      alert("Phone number must be exactly 10 digits");
-      return;
-    }
+    const handleInputChange = (e) => {
+        setUpdatedDetails({
+            ...updatedDetails,
+            [e.target.name]: e.target.value,
+        });
+    };
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    try {
-      const authtoken = sessionStorage.getItem("auth-token");
-      const email = sessionStorage.getItem("email");
+        if (!updatedDetails.name || updatedDetails.name.trim() === "") {
+            alert("Name cannot be blank");
+            return;
+        }
+        if (!/^[0-9]{10}$/.test(updatedDetails.phone || "")) {
+            alert("Phone number must be exactly 10 digits");
+            return;
+        }
 
-      if (!authtoken || !email) {
-        navigate("/login");
-        return;
-      }
+        try {
+            const authtoken = sessionStorage.getItem("auth-token");
+            const email = sessionStorage.getItem("email");
 
-      const payload = { ...updatedDetails };
-      const response = await fetch(`${API_URL}/api/auth/user`, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${authtoken}`,
-          "Content-Type": "application/json",
-          Email: email,
-        },
-        body: JSON.stringify(payload),
-      });
+            if (!authtoken || !email) {
+                navigate("/login");
+                return;
+            }
 
-      if (response.ok) {
-        sessionStorage.setItem("name", updatedDetails.name);
-        sessionStorage.setItem("phone", updatedDetails.phone);
+            const payload = { ...updatedDetails };
+            const response = await fetch(`${API_URL}/api/auth/user`, {
+                method: "PUT",
+                headers: {
+                    Authorization: `Bearer ${authtoken}`,
+                    "Content-Type": "application/json",
+                    Email: email,
+                },
+                body: JSON.stringify(payload),
+            });
 
-        setUserDetails(updatedDetails);
-        setEditMode(false);
-        alert("Profile Updated Successfully!");
-        navigate("/");
-      } else {
-        throw new Error("Failed to update profile");
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
+            if (response.ok) {
+                sessionStorage.setItem("name", updatedDetails.name);
+                sessionStorage.setItem("phone", updatedDetails.phone);
 
-  return (
-    <div className="profile-container">
-      {editMode ? (
-        <form onSubmit={handleSubmit}>
-          <label>
-            Email
-            <input type="email" name="email" value={userDetails.email || ""} disabled />
-          </label>
-          <label>
-            Name
-            <input
-              type="text"
-              name="name"
-              value={updatedDetails.name || ""}
-              onChange={handleInputChange}
-            />
-          </label>
-          <label>
-            Phone
-            <input
-              type="text"
-              name="phone"
-              value={updatedDetails.phone || ""}
-              onChange={handleInputChange}
-            />
-          </label>
-          <button type="submit">Save</button>
-        </form>
-      ) : (
-        <div className="profile-details">
-          <h1>Welcome, {userDetails.name}</h1>
-          <p><b>Email:</b> {userDetails.email}</p>
-          <p><b>Phone:</b> {userDetails.phone}</p>
-          <button onClick={handleEdit}>Edit</button>
+                setUserDetails(updatedDetails);
+                setEditMode(false);
+                alert("Profile Updated Successfully!");
+                navigate("/");
+            } else {
+                throw new Error("Failed to update profile");
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    return (
+        <div className="profile-container">
+            {editMode ? (
+                <form onSubmit={handleSubmit}>
+                    <label>
+                        Email
+                        <input type="email" name="email" value={userDetails.email || ""} disabled />
+                    </label>
+                    <label>
+                        Name
+                        <input
+                            type="text"
+                            name="name"
+                            value={updatedDetails.name || ""}
+                            onChange={handleInputChange}
+                        />
+                    </label>
+                    <label>
+                        Phone
+                        <input
+                            type="text"
+                            name="phone"
+                            value={updatedDetails.phone || ""}
+                            onChange={handleInputChange}
+                        />
+                    </label>
+                    <button type="submit">Save</button>
+                </form>
+            ) : (
+                <div className="profile-details">
+                    <h1>Welcome, {userDetails.name}</h1>
+                    <p><b>Email:</b> {userDetails.email}</p>
+                    <p><b>Phone:</b> {userDetails.phone}</p>
+                    <button onClick={handleEdit}>Edit</button>
+                </div>
+            )}
         </div>
-      )}
-    </div>
-  );
+    );
 };
 
 export default ProfileCard;

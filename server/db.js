@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
-const mongoURI =  "mongodb://root:IXf7FK6tWaNpN3k4DACQuOqN@172.21.29.45:27017";
+const mongoURI = "mongodb://root:IXf7FK6tWaNpN3k4DACQuOqN@172.21.29.45:27017";
 
 const connectToMongo = async (retryCount) => {
     const MAX_RETRIES = 3;
     const count = retryCount ?? 0;
     try {
-        await mongoose.connect(mongoURI, { dbName: 'stayhealthybeta1'});
+        await mongoose.connect(mongoURI, { dbName: 'stayhealthybeta1' });
         console.info('Connected to Mongo Successfully')
 
         return;

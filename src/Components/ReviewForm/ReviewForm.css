@@ -1,103 +1,103 @@
 .review-btn {
-  padding: 8px 18px;
-  border: none;
-  border-radius: 6px;
-  background-color: #00897b;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #00897b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
 }
 
 .review-btn:disabled {
-  background-color: #d1d5db;
-  color: #6b7280;
-  cursor: not-allowed;
+    background-color: #d1d5db;
+    color: #6b7280;
+    cursor: not-allowed;
 }
 
 .review-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
 }
 
 .review-form {
-  background-color: #ffffff;
-  width: 100%;
-  max-width: 400px;
-  padding: 28px;
-  border-radius: 12px;
-  font-family: "Poppins", sans-serif;
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px;
+    border-radius: 12px;
+    font-family: "Poppins", sans-serif;
 }
 
 .review-form h2 {
-  text-align: center;
-  margin: 0 0 16px;
+    text-align: center;
+    margin: 0 0 16px;
 }
 
 .review-form .warning {
-  color: #dc2626;
-  font-size: 13px;
-  margin-bottom: 10px;
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 10px;
 }
 
 .review-form label {
-  display: block;
-  font-weight: 500;
-  font-size: 14px;
-  margin-bottom: 6px;
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 6px;
 }
 
 .review-form input,
 .review-form textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 14px;
-  box-sizing: border-box;
-  margin-bottom: 14px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 14px;
 }
 
 .star-rating {
-  margin-bottom: 16px;
+    margin-bottom: 16px;
 }
 
 .star {
-  font-size: 30px;
-  color: #d1d5db;
-  cursor: pointer;
-  margin-right: 4px;
+    font-size: 30px;
+    color: #d1d5db;
+    cursor: pointer;
+    margin-right: 4px;
 }
 
 .star.filled {
-  color: #f59e0b;
+    color: #f59e0b;
 }
 
 .review-submit-btn {
-  width: 100%;
-  padding: 12px;
-  background-color: #00897b;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
+    width: 100%;
+    padding: 12px;
+    background-color: #00897b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
 .review-close-btn {
-  width: 100%;
-  margin-top: 8px;
-  padding: 10px;
-  background-color: transparent;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background-color: transparent;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 .review-page {
@@ -105,57 +105,57 @@
     margin: 0 auto;
     padding: 110px 40px 40px;
     font-family: "Poppins", sans-serif;
-  }
-  
-  .review-page h1 {
+}
+
+.review-page h1 {
     font-size: 36px;
     font-weight: 700;
     color: #1f2937;
     margin-bottom: 24px;
-  }
-  
-  .review-table {
+}
+
+.review-table {
     width: 100%;
     border-collapse: collapse;
     background-color: #ffffff;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 0 16px rgba(0, 0, 0, 0.1);
-  }
-  
-  .review-table th {
+}
+
+.review-table th {
     background-color: #e6f4f1;
     color: #065f46;
     text-align: left;
     padding: 14px 16px;
     font-size: 14px;
     font-weight: 600;
-  }
-  
-  .review-table td {
+}
+
+.review-table td {
     padding: 14px 16px;
     border-top: 1px solid #e5e7eb;
     font-size: 14px;
     color: #374151;
     vertical-align: top;
-  }
-  
-  .review-given {
+}
+
+.review-given {
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 8px 12px;
     background-color: #f9fafb;
-  }
-  
-  .review-stars {
+}
+
+.review-stars {
     color: #f59e0b;
     font-size: 16px;
     margin-bottom: 4px;
-  }
-  
-  @media (max-width: 700px) {
+}
+
+@media (max-width: 700px) {
     .review-page {
-      padding: 100px 12px 24px;
-      overflow-x: auto;
+        padding: 100px 12px 24px;
+        overflow-x: auto;
     }
-  }
+}
