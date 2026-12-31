@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import GiveReviews from "./GiveReviews";
 import "./ReviewForm.css";
 
 // Consultations ki list (lab ke sample jaisi)
@@ -37,7 +38,9 @@ const ReviewForm = () => {
                                 <td>{item.doctorName}</td>
                                 <td>{item.doctorSpeciality}</td>
                                 <td>
-                                    {/* Exercise 2: yahan GiveReviews (feedback ka button) judega */}
+                                <GiveReviews
+                    onSubmitReview={(review) => handleReviewSubmit(item.serialNumber, review)}
+                  />
                                 </td>
                                 <td>
                                     {given && (
