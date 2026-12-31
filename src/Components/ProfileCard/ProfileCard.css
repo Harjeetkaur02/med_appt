@@ -1,0 +1,68 @@
+/* Profile ka dabba */
+.profile-container {
+    max-width: 400px;
+    margin: 120px auto 40px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  .profile-container h1 {
+    margin-top: 0;
+    font-size: 26px;
+    color: #1f2937;
+  }
+  
+  .profile-container form {
+    margin-bottom: 20px;
+  }
+  
+  .profile-container label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  
+  .profile-container input[type="text"],
+  .profile-container input[type="email"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  
+  .profile-container input:disabled {
+    background-color: #e5e7eb;
+    color: #6b7280;
+  }
+  
+  .profile-container button {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    background-color: #00897b;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .profile-details {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  
+  .profile-details p {
+    margin-bottom: 10px;
+  }
+  
+  .profile-details button {
+    padding: 8px 12px;
+  }

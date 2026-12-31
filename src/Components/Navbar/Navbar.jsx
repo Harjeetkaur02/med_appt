@@ -55,6 +55,7 @@ const Navbar = () => {
                             {showDropdown && (
                                 <ul className="dropdown-menu">
                                     <li><Link to="/profile" onClick={() => setShowDropdown(false)}>Your Profile</Link></li>
+                                    <li><Link to="/reports" onClick={() => setShowDropdown(false)}>Your Reports</Link></li>
                                 </ul>
                             )}
                         </li>
