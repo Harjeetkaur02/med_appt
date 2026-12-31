@@ -1,0 +1,35 @@
+.appointment-card {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  width: 300px;
+  z-index: 50;
+  background-color: #1e90ff;
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-family: "Poppins", sans-serif;
+}
+
+.appointment-card__content {
+  padding: 16px 20px;
+}
+
+.appointment-card__title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.appointment-card__message {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .appointment-card {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
