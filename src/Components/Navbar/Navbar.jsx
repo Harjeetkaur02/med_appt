@@ -45,7 +45,7 @@ const Navbar = () => {
                 <li className="link"><Link to="/">Home</Link></li>
                 <li className="link"><Link to="/booking-consultation">Appointments</Link></li>
                 <li className="link"><a href="#">Health Blog</a></li>
-                <li className="link"><a href="#">Reviews</a></li>
+                <li className="link"><Link to="/reviews">Reviews</Link></li>
 
                 {email ? (
                     <>
