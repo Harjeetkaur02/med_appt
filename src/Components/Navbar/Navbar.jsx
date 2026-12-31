@@ -4,6 +4,7 @@ import "./Navbar.css";
 
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [showDropdown, setShowDropdown] = useState(false);
     const [email, setEmail] = useState("");
     const navigate = useNavigate();
 
@@ -49,7 +50,14 @@ const Navbar = () => {
 
                 {email ? (
                     <>
-                        <li className="link welcome-user">Welcome, {userName}</li>
+                        <li className="link welcome-user" onClick={() => setShowDropdown(!showDropdown)}>
+                            Welcome, {userName} <i className="fa fa-caret-down"></i>
+                            {showDropdown && (
+                                <ul className="dropdown-menu">
+                                    <li><Link to="/profile" onClick={() => setShowDropdown(false)}>Your Profile</Link></li>
+                                </ul>
+                            )}
+                        </li>
                         <li className="link">
                             <button className="logout-btn" onClick={handleLogout}>Logout</button>
                         </li>

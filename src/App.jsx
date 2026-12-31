@@ -8,6 +8,7 @@ import Login from "./Components/Login/Login";
 import InstantConsultation from "./Components/InstantConsultationBooking/InstantConsultation";
 import BookingConsultation from "./Components/BookingConsultation/BookingConsultation";
 import ReviewForm from "./Components/ReviewForm/ReviewForm";
+import ProfileCard from "./Components/ProfileCard/ProfileCard";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
                         <Route path="/instant-consultation" element={<InstantConsultation />} />
                         <Route path="/booking-consultation" element={<BookingConsultation />} />
                         <Route path="/reviews" element={<ReviewForm />} />
+                        <Route path="/profile" element={<ProfileCard />} />
                     </Routes>
                 </Notification>
             </BrowserRouter>
